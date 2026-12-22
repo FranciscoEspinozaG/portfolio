@@ -3,7 +3,7 @@
 .navigation .active {color:var(--yellow);font-weight:900}
 .navigation a:hover {color:var(--yellow)}
 .menu-toggle, .menu-backdrop {display:none}
-.skip-link {position:fixed;left:20px;top:-100px;z-index:100;background:white;padding:15px}
+.skip-link {position:fixed;left:20px;top:-100px;z-index:100;background:var(--page);padding:15px}
 .skip-link:focus {top:20px}
 
 @media(max-width:1100px){.navigation {display:none;transform:none;top:0;left:auto;right:0;width:80%;height:100dvh;background:#171717;color:white;justify-content:flex-start;padding:130px 32px 40px;gap:24px;font-size:clamp(25px,5vw,48px);line-height:1.1;text-align:right}
@@ -16,8 +16,11 @@
 .menu-backdrop {display:block;position:fixed;inset:0;background:#0006;border:0;z-index:19}
 }
 
-.language-switch {position:fixed;top:22px;left:32px;z-index:31;display:flex;align-items:center;gap:8px;background:#171717;color:#fff;padding:8px 12px;border-radius:6px;font-size:14px}
+.display-controls {position:fixed;top:22px;left:32px;z-index:31;display:flex;gap:8px}
+.language-switch {display:flex;align-items:center;gap:8px;background:var(--inverse-surface);color:#fff;padding:8px 12px;border-radius:6px;font-size:14px}
 .language-switch button {font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:4px}
 .language-switch button[aria-pressed="true"] {color:var(--yellow);font-weight:900}
 .language-switch button:focus-visible {outline:2px solid var(--yellow);outline-offset:3px}
-@media(max-width:1100px){.language-switch {left:24px;top:16px}}
+.theme-toggle {display:grid;place-items:center;width:40px;min-height:40px;background:var(--inverse-surface);color:var(--yellow);border:0;border-radius:6px}
+.theme-toggle:hover {color:#fff}
+@media(max-width:1100px){.display-controls {left:24px;top:16px}}

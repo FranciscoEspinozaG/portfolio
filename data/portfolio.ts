@@ -9,10 +9,16 @@ export const about = [
     'Mi experiencia se ha concentrado principalmente en el frontend, pero mi interés por comprender y construir soluciones completas me ha llevado a profundizar en el desarrollo backend, la arquitectura de software y las integraciones.',
     'Actualmente curso Ingeniería en Informática en la Universidad Central de Chile, complementando mi experiencia profesional con nuevos conocimientos y fortaleciendo mi perfil Full Stack.',
     'Me apasiona resolver problemas, aprender nuevas tecnologías y transformar ideas en soluciones funcionales, escalables y bien diseñadas.'];
+
 export const experience = [{
+    years: '2026 - Actualidad',
+    company: 'Seidor',
+    roles: ['LT Liferay']
+},{
     years: '2024 - 2026',
     company: 'Entelgy',
-    roles: ['Senior Liferay Developer']
+    roles: ['Senior Liferay Developer'],
+    details: 'Consultor Senior de desarrollo para diferentes clientes en el contexto liferay, principalmente realizando optimización, desarrollo, mejora, propuestas, estimaciones y otros requisitos para el cliente.'
 }, {
     years: '2022 - 2024',
     company: 'VASS',
@@ -30,6 +36,7 @@ export const experience = [{
     company: 'Andina del Sud',
     roles: ['SEO excecutive', 'Web developer']
 }];
+
 export const technologies: HighlightItemBase[] = [{
         id: 'javascript',
         label: 'Js'

@@ -7,9 +7,10 @@ export interface ExperienceItemProps {
   years: string;
   company: string;
   roles: readonly string[];
+  details: string;
 }
 
-export default function ExperienceItem({ years, company, roles }: ExperienceItemProps) {
+export default function ExperienceItem({ years, company, roles, details }: ExperienceItemProps) {
   const { t } = useLanguage();
   return (
     <li className="experience-item">
@@ -21,6 +22,7 @@ export default function ExperienceItem({ years, company, roles }: ExperienceItem
         <h3>{years}</h3>
         <p className="company">{company}</p>
         <p className="roles">{roles.map(role => <span key={role}>{t(role)}</span>)}</p>
+        <p className="details">{details}</p>
       </div>
     </li>
   );

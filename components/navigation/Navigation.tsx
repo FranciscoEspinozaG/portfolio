@@ -9,6 +9,25 @@ export default function Navigation() {
   const { t, language, setLanguage } = useLanguage();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncTheme = () => {
+      const theme = document.documentElement.dataset.theme;
+      setDarkMode(theme ? theme === 'dark' : systemTheme.matches);
+    };
+    syncTheme();
+    systemTheme.addEventListener('change', syncTheme);
+    return () => systemTheme.removeEventListener('change', syncTheme);
+  }, []);
+
+  function toggleTheme() {
+    const theme = darkMode ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    setDarkMode(theme === 'dark');
+    try { localStorage.setItem('portfolio-theme', theme); } catch {}
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
@@ -35,10 +54,24 @@ export default function Navigation() {
 
   return (
     <>
-      <div className="language-switch" role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'}>
-        <button type="button" lang="es" aria-label="Español" aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>ES</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
+      <div className="display-controls">
+        <div className="language-switch" role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'}>
+          <button type="button" lang="es" aria-label="Español" aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>ES</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
+        </div>
+        <button className="theme-toggle" type="button" aria-label={t('Modo oscuro')} aria-pressed={darkMode} onClick={toggleTheme}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {darkMode ? (
+              <>
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+              </>
+            ) : (
+              <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z" />
+            )}
+          </svg>
+        </button>
       </div>
       <a className="skip-link" href="#acerca">{t("Saltar al contenido")}</a>
       <button className={`menu-toggle ${open ? 'is-open' : ''}`}

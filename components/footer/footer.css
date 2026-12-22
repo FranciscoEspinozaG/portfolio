@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: var(--ink);
+  background: var(--inverse-surface);
   color: #fff;
   font-size: 14px;
   font-weight: 400;
