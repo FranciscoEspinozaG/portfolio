@@ -39,7 +39,7 @@ export default function Character() {
       const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
       camera.position.set(0, 0.48, 4.5);
       camera.lookAt(0, 0, 0);
-      scene.rotation.y = 0;
+      scene.rotation.y = 0.49;
       // The bind pose puts the hands outside this narrow portrait.
       scene.traverse(obj => {
         if (obj instanceof T.SkinnedMesh) obj.frustumCulled = false;
@@ -76,8 +76,53 @@ export default function Character() {
       actions[0]?.play();
       let drag: { id: number; x: number; angle: number } | undefined;
       let dragged = false;
+      let clicks = 0;
+      let leaving = false;
+      const finish = () => {
+        el.style.visibility = 'hidden';
+        cleanup();
+        cleanup = () => {};
+      };
+      const leave = () => {
+        leaving = true;
+        el.disabled = true;
+        viewport.disconnect();
+        const bored = T.AnimationClip.findByName(animations, 'FedUp');
+        const walk = T.AnimationClip.findByName(animations, 'WalkAway');
+        if (motion.matches || !bored || !walk) return finish();
+        const sigh = mixer.clipAction(bored).setLoop(T.LoopOnce, 1);
+        sigh.clampWhenFinished = true;
+        actions.forEach(action => action.fadeOut(0.3));
+        sigh.reset().fadeIn(0.3).play();
+        const angle = Math.atan2(Math.sin(scene.rotation.y), Math.cos(scene.rotation.y));
+        let elapsed = 0;
+        let distance = 0;
+        let walking = false;
+        let previous = performance.now();
+        renderer.setAnimationLoop(now => {
+          const dt = T.MathUtils.clamp((now - previous) / 1000, 0, 0.1);
+          previous = now;
+          elapsed += dt;
+          const turn = T.MathUtils.smoothstep(elapsed, 1.55, 2.12);
+          scene.rotation.y = angle * (1 - T.MathUtils.smoothstep(elapsed, 0, 0.42)) - turn * Math.PI / 2;
+          if (!walking && elapsed >= 1.8) {
+            walking = true;
+            mixer.clipAction(walk).reset().fadeIn(0.32).play();
+            sigh.fadeOut(0.32);
+          }
+          if (walking) {
+            // The exported gait covers 48 cm per cycle.
+            distance += dt * 0.24 * el.clientHeight * turn;
+            renderer.domElement.style.translate = `-${distance}px 0`;
+            if (distance > el.getBoundingClientRect().right + el.clientWidth * 0.25) return finish();
+          }
+          mixer.update(dt);
+          draw();
+        });
+      };
       const cycle = (event: MouseEvent) => {
-        if (dragged && event.detail > 0) return;
+        if (leaving || (dragged && event.detail > 0)) return;
+        if (++clicks === 10) return leave();
         if (actions.length < 2) return;
         const previous = actions[current];
         current = (current + 1) % actions.length;
@@ -101,6 +146,10 @@ export default function Character() {
         draw();
       };
       const syncMotion = () => {
+        if (leaving) {
+          if (motion.matches) finish();
+          return;
+        }
         last = 0;
         renderer.setAnimationLoop(visible && idle && !motion.matches ? animate : null);
         if (motion.matches) {
@@ -118,7 +167,7 @@ export default function Character() {
       viewport.observe(el);
       motion.addEventListener('change', syncMotion);
       const startDrag = (event: PointerEvent) => {
-        if (!event.isPrimary || event.button !== 0 || drag) return;
+        if (leaving || !event.isPrimary || event.button !== 0 || drag) return;
         el.setPointerCapture(event.pointerId);
         dragged = false;
         drag = { id: event.pointerId, x: event.clientX, angle: scene.rotation.y };
