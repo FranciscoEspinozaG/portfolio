@@ -31,10 +31,14 @@ h2 {font-size:clamp(56px,6.667vw,128px);line-height:.883;letter-spacing:-.025em;
 main>section {min-height:1080px;padding-top:105px;padding-bottom:50px;scroll-margin-top:0}
 main>section:nth-of-type(odd) {background:var(--page)}
 main>section:nth-of-type(even) {background:var(--section)}
-.hero {padding-top:169px;height:1076px;min-height:1076px}
+.hero {overflow-x:clip;padding-top:169px;height:1076px;min-height:1076px}
 .hero-content {display:flex;align-items:center;gap:22px}
-.portrait {width:275px;height:780px;overflow:hidden;flex-shrink:0;margin-left:18px;position:relative}
-.portrait img {position:absolute;height:100%;width:189.17%;max-width:none;left:-51.31%;object-fit:fill}
+.portrait {display:block;background:none;border:0;padding:0;width:275px;height:780px;overflow:visible;flex-shrink:0;margin-left:18px;position:relative}
+.portrait {cursor:grab;touch-action:pan-y pinch-zoom;user-select:none}
+.portrait:active {cursor:grabbing}
+.portrait canvas {position:absolute;left:50%;top:0;transform:translateX(-50%);pointer-events:none}
+.portrait img {position:absolute;top:0;left:-25%;width:150%;max-width:none;height:100%;object-fit:contain;pointer-events:none}
+.portrait:has(canvas) img {opacity:0}
 .hero-title {flex:1;min-width:0;transform:translateY(-72px)}
 h1 {color:var(--heading);font-size:96px;line-height:.883;max-width:910px;letter-spacing:-.025em}
 .hero-title p {font-size:50px;line-height:.883;color:var(--gray);margin-top:40px}

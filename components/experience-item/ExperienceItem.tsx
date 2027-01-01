@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useLanguage } from '../LanguageProvider';
 import { assetPath } from '../../lib/asset-path';
 
@@ -7,7 +7,7 @@ export interface ExperienceItemProps {
   years: string;
   company: string;
   roles: readonly string[];
-  details: string;
+  details?: string;
 }
 
 export default function ExperienceItem({ years, company, roles, details }: ExperienceItemProps) {
@@ -22,8 +22,9 @@ export default function ExperienceItem({ years, company, roles, details }: Exper
         <h3>{years}</h3>
         <p className="company">{company}</p>
         <p className="roles">{roles.map(role => <span key={role}>{t(role)}</span>)}</p>
-        <p className="details">{details}</p>
+        {details && <p className="details">{details}</p>}
       </div>
     </li>
   );
 }
+
